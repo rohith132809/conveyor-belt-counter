@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "1. Run demo (live window, Esc to quit)",
+      "type": "debugpy", "request": "launch", "program": "belt_counter.py", "console": "integratedTerminal",
+      "args": ["--source", "demo_raw.mp4", "--out", "", "--show"]
+    },
+    {
+      "name": "2. Run demo and save demo_result.mp4",
+      "type": "debugpy", "request": "launch", "program": "belt_counter.py", "console": "integratedTerminal",
+      "args": ["--source", "demo_raw.mp4", "--out", "demo_result.mp4"]
+    },
+    {
+      "name": "3. Evaluate against ground truth",
+      "type": "debugpy", "request": "launch", "program": "evaluate.py", "console": "integratedTerminal"
+    },
+    {
+      "name": "4. Calibrate your own video (click 4 corners)",
+      "type": "debugpy", "request": "launch", "program": "belt_counter.py", "console": "integratedTerminal",
+      "args": ["--source", "myvideo.mp4", "--calibrate", "--calib", "mycalib.json", "--length", "1.0", "--width", "0.4", "--line", "0.5"]
+    },
+    {
+      "name": "5. Run on your own video",
+      "type": "debugpy", "request": "launch", "program": "belt_counter.py", "console": "integratedTerminal",
+      "args": ["--source", "myvideo.mp4", "--calib", "mycalib.json", "--out", "my_result.mp4", "--show"]
+    }
+  ]
+}
